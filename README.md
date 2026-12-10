@@ -1,73 +1,94 @@
-# Project 03 — Enterprise Document Intelligence System
+# Enterprise Document Intelligence System
 
-A beginner-friendly document Q&A application. Upload PDF/TXT documents, retrieve relevant passages with TF-IDF search, and optionally generate answers with a local Ollama model.
+## Project Introduction
+An intelligent document search application built using Python and Streamlit. It allows users to upload PDF and TXT documents and retrieve relevant information by asking questions.
 
 ## Features
-- Upload multiple PDF and TXT files
-- Extract and split document text into overlapping chunks
-- Search for relevant passages using TF-IDF and cosine similarity
-- Display source filenames and supporting passages
-- Optional local LLM answers through Ollama
-- Runs locally; uploaded files are processed in the app session
+- PDF and TXT document upload
+- Automatic text extraction
+- Document text chunking
+- TF-IDF-based document search
+- Relevant passage retrieval
+- Supporting source display
+- Optional Ollama integration
 
-## Requirements
-- Python 3.10 or newer
-- VS Code
-- Internet connection for installing Python packages
-- Optional: Ollama for natural-language answers
+## Technologies Used
+- Python
+- Streamlit
+- PyMuPDF
+- Scikit-learn
+- TF-IDF
+- Ollama (Optional)
 
-## Run in VS Code (Windows)
-
-Open this project folder in VS Code. Open **Terminal → New Terminal**, then run:
-
-```powershell
-python -m venv venv
-.env\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-If PowerShell blocks activation, run this once in the terminal, then activate again:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.env\Scripts\Activate.ps1
-```
-
-The app opens in your browser, usually at `http://localhost:8501`.
-
-## Optional: enable Ollama
-1. Install Ollama from https://ollama.com/
-2. Open a terminal and run: `ollama pull llama3.2:1b`
-3. Make sure Ollama is running.
-4. In the app sidebar, check **Use local Ollama LLM**.
-
-Without Ollama, the app still works as a document search tool and displays the most relevant passages. It does not pretend those passages are an AI-generated answer.
-
-## Test it
-- Upload a text-based PDF or a `.txt` file.
-- Ask a question whose answer appears in the document.
-- Expand **View supporting passages** to see the evidence and source.
-- Try a question unrelated to the document; the app should say it found no relevant passage.
-
-## Important limitations
-- Scanned/image-only PDFs need OCR and are not supported in this starter version.
-- TF-IDF is a lexical retrieval baseline, not a semantic vector database.
-- Ollama is optional. The app sends the retrieved document passages to your local Ollama server only when you enable it.
-
-## Project structure
+## Project Structure
 
 ```text
-Project_03_Enterprise_Document_Intelligence/
+Enterprise-Document-Intelligence/
 ├── app.py
 ├── document_processor.py
 ├── vector_store.py
 ├── qa_engine.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
-├── documents/
-├── vector_db/
-└── tests/
+└── .gitignore
 ```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+
+Navigate to the project:
+
+```bash
+cd Enterprise-Document-Intelligence
+
+
+Create virtual environment:
+
+```bash
+python -m venv venv
+
+
+Activate environment (Windows):
+
+```powershell
+.\venv\Scripts\Activate.ps1
+
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+
+## Run the Application
+
+```bash
+streamlit run app.py
+
+Open your browser at:
+
+http://localhost:8501
+
+## How to Use
+1. Upload a PDF or TXT document.
+2. Click Process Documents.
+3. Enter a question about the document.
+4. Click Get Answer.
+5. Review the supporting passages.
+
+## Project Status
+Working starter version. PDF/TXT extraction and TF-IDF retrieval are implemented. Ollama-based answer generation is optional.
+
+## Future Improvements
+- Semantic search using embeddings
+- FAISS vector database
+- Advanced RAG pipeline
+- Source citations
+- Evaluation of answer quality
+
+## Author
+Pranjal Dhamane
